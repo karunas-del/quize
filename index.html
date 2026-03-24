@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="สื่อการเรียนรู้คณิตศาสตร์เพิ่มเติม เรื่องตรรกศาสตร์ - Math Quiz Game">
+    <title>คณิตศาสตร์เพิ่มเติม ตรรกศาสตร์ - Math Quiz</title>
+    <!-- Favicon -->
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💡</text></svg>">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt for Thai text -->
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- MathJax for LaTeX Rendering -->
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        html,
+        body {
+            font-family: 'Prompt', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #4f46e5 0%, #db2777 100%);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Header / Hero Section -->
+    <header class="gradient-bg text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-6 md:py-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="text-center md:text-left">
+                    <h1 class="text-2xl md:text-4xl font-bold mb-2 drop-shadow-md">
+                        <i class="fa-solid fa-lightbulb text-yellow-300 mr-3"></i> ตรรกศาสตร์ (Logic)
+                    </h1>
+                    <p class="text-sm md:text-base text-indigo-100 opacity-90">
+                        วิชาคณิตศาสตร์เพิ่มเติม | ระดับชั้นมัธยมศึกษาปีที่ 4 | ครูผู้สอน: นางกรุณา สมบูรณ์
+                    </p>
+                </div>
+                <div class="flex gap-2 text-sm">
+                    <span class="bg-white/20 px-3 py-1 rounded-full backdrop-blur-sm border border-white/30"><i class="fa-solid fa-graduation-cap mr-1"></i> ม.4</span>
+                    <span class="bg-white/20 px-3 py-1 rounded-full backdrop-blur-sm border border-white/30"><i class="fa-solid fa-school mr-1"></i> คณิตศาสตร์เพิ่มเติม</span>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <nav class="flex justify-center md:justify-start gap-2 mt-8 overflow-x-auto pb-2">
+                <button onclick="switchTab('learn')" id="tab-learn"
+                    class="tab-btn px-5 py-2 rounded-t-lg font-medium transition-colors bg-white text-indigo-600 shadow-sm whitespace-nowrap">
+                    <i class="fa-solid fa-book-open mr-2"></i> เรียนรู้เนื้อหา
+                </button>
+                <button onclick="switchTab('examples')" id="tab-examples"
+                    class="tab-btn px-5 py-2 rounded-t-lg font-medium transition-colors bg-white/20 text-white hover:bg-white/30 whitespace-nowrap">
+                    <i class="fa-solid fa-chalkboard-user mr-2"></i> ตัวอย่าง
+                </button>
+                <button onclick="switchTab('quiz')" id="tab-quiz"
+                    class="tab-btn px-5 py-2 rounded-t-lg font-medium transition-colors bg-white/20 text-white hover:bg-white/30 whitespace-nowrap">
+                    <i class="fa-solid fa-gamepad mr-2"></i> เริ่มทำโจทย์
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-6xl mx-auto w-full px-4 py-8">
+
+        <!-- 1. Learn Section -->
+        <section id="section-learn" class="tab-content block animate-fade-in">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-slate-800 mb-3">ทบทวนเนื้อหา: ตรรกศาสตร์เบื้องต้น</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto">เข้าใจหลักการพื้นฐานของประพจน์ การเชื่อมประพจน์ และตารางค่าความจริง ก่อนลงมือทำโจทย์</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 card-hover transition-all">
+                    <div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-quote-left"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-2">1. ประพจน์ (Propositions)</h3>
+                    <p class="text-slate-600 text-sm mb-3">
+                        ประโยคบอกเล่าหรือประโยคปฏิเสธ ที่สามารถบอกได้ว่ามีค่าความจริงเป็น <b>"จริง" (T)</b> หรือ <b>"เท็จ" (F)</b> อย่างใดอย่างหนึ่งเท่านั้น
+                    </p>
+                    <div class="bg-indigo-50 p-3 rounded-lg text-sm border border-indigo-100">
+                        <ul class="list-disc list-inside text-indigo-800 space-y-1">
+                            <li><i class="fa-solid fa-check text-green-500 mr-1"></i> เชียงใหม่พิกัดอยู่ภาคเหนือ (เป็นประพจน์ ค่าความจริงเป็น T)</li>
+                            <li><i class="fa-solid fa-xmark text-red-500 mr-1"></i> ห้ามเดินลัดสนาม (ไม่ใช่ประพจน์ เพราะเป็นคำสั่ง)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 card-hover transition-all">
+                    <div class="w-12 h-12 bg-pink-100 text-pink-600 rounded-xl flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-link"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-2">2. การเชื่อมประพจน์</h3>
+                    <p class="text-slate-600 text-sm mb-3">
+                        ตรรกศาสตร์ใช้ตัวเชื่อม 5 รูปแบบ เพื่อรวมประพจน์ย่อยเข้าด้วยกัน:
+                    </p>
+                    <div class="bg-pink-50 p-3 rounded-lg text-sm border border-pink-100 space-y-2">
+                        <p><b>และ (\(\land\)) :</b> เป็นจริงเมื่อ จริงทั้งคู่</p>
+                        <p><b>หรือ (\(\lor\)) :</b> เป็นเท็จเมื่อ เท็จทั้งคู่</p>
+                        <p><b>ถ้า...แล้ว (\(\rightarrow\)) :</b> เป็นเท็จเมื่อ หน้าจริง-หลังเท็จ (T \(\rightarrow\) F)</p>
+                        <p><b>ก็ต่อเมื่อ (\(\leftrightarrow\)) :</b> เป็นจริงเมื่อ ค่าความจริงเหมือนกัน</p>
+                        <p><b>นิเสธ (\(\sim\)) :</b> ค่าความจริงตรงข้ามกับของเดิม</p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 card-hover transition-all">
+                    <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-table-list"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-2">3. ตารางค่าความจริง</h3>
+                    <p class="text-slate-600 text-sm mb-3">
+                        การแจกแจงกรณีที่เป็นไปได้ทั้งหมดของค่าความจริง 
+                        ถ้ามีประพจน์ย่อย \(n\) ตัว จะมีกรณีทั้งหมด \(2^n\) กรณี
+                    </p>
+                    <div class="bg-emerald-50 p-3 rounded-lg text-sm border border-emerald-100 mb-3">
+                        <p class="mb-1"><b>ตัวอย่าง:</b> มีประพจน์ย่อย \(p, q, r\) (รวม 3 ตัว)</p>
+                        <p>จำนวนกรณีในตาราง = \(2^3 = 8\) บรรทัด</p>
+                    </div>
+                    <p class="text-xs text-slate-500">* วลีบ่งปริมาณ (\(\forall\) คือ ทุกตัว, \(\exists\) คือ บางตัว)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Examples Section -->
+        <section id="section-examples" class="tab-content hidden animate-fade-in">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-slate-800 mb-3">ตัวอย่างโจทย์และการคิดวิเคราะห์</h2>
+                <p class="text-slate-600">ศึกษาแนวคิดก่อนเริ่มทำโจทย์ด้วยตัวเอง</p>
+            </div>
+
+            <div id="examples-container" class="space-y-6 max-w-4xl mx-auto">
+                <!-- Examples will be generated by JS -->
+            </div>
+        </section>
+
+        <!-- 3. Quiz Section -->
+        <section id="section-quiz" class="tab-content hidden animate-fade-in">
+            <div class="max-w-3xl mx-auto">
+                <!-- Status Bar -->
+                <div class="flex justify-between items-center bg-white p-4 rounded-xl shadow-sm border border-slate-100 mb-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center font-bold">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500 font-medium uppercase tracking-wider">คะแนนของคุณ</p>
+                            <p class="text-xl font-bold text-slate-800" id="score-display">0</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-xs text-slate-500 font-medium uppercase tracking-wider">ติดต่อกัน (Streak)</p>
+                        <p class="text-lg font-bold text-pink-500" id="streak-display">0 <i class="fa-solid fa-fire text-sm"></i></p>
+                    </div>
+                </div>
+
+                <!-- Quiz Card -->
+                <div class="glass-panel p-6 md:p-8 rounded-2xl relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-2 h-full bg-gradient-to-b from-indigo-500 to-pink-500"></div>
+                    
+                    <div class="mb-2 inline-block px-3 py-1 bg-indigo-50 text-indigo-600 text-xs font-semibold rounded-full border border-indigo-100" id="scenario-title">
+                        หัวข้อสถานการณ์
+                    </div>
+                    
+                    <h3 class="text-lg md:text-xl font-medium text-slate-800 mt-3 mb-6 leading-relaxed" id="scenario-text">
+                        กำลังโหลดโจทย์...
+                    </h3>
+
+                    <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 mb-6">
+                        <label class="block text-sm font-medium text-slate-700 mb-2">คำตอบของคุณ:</label>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <div class="relative flex-grow">
+                                <input type="number" id="user-answer" step="any" placeholder="พิมพ์ตัวเลขคำตอบที่นี่..."
+                                    class="w-full px-4 py-3 rounded-lg border-2 border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition-all text-lg font-medium">
+                                <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 font-medium" id="unit-display">หน่วย</span>
+                            </div>
+                            <button onclick="checkAnswer()" id="submit-btn"
+                                class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium px-6 py-3 rounded-lg shadow-md hover:shadow-lg transition-all flex items-center justify-center whitespace-nowrap">
+                                <i class="fa-solid fa-paper-plane mr-2"></i> ตรวจคำตอบ
+                            </button>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-2">* ตอบเป็นตัวเลขเต็ม หรือทศนิยม (ไม่ต้องใส่หน่วย)</p>
+                    </div>
+
+                    <!-- Result Alert -->
+                    <div id="result-alert" class="hidden rounded-xl p-5 mb-6 border-2 animate-fade-in transition-all">
+                        <div class="flex items-start gap-4">
+                            <div id="result-icon" class="text-3xl mt-1"></div>
+                            <div class="flex-grow" id="result-content">
+                                <!-- JS will inject content here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <button onclick="generateScenario()" 
+                            class="text-indigo-600 hover:text-indigo-800 font-medium text-sm px-4 py-2 rounded-lg hover:bg-indigo-50 transition-colors">
+                            <i class="fa-solid fa-rotate-right mr-1"></i> สุ่มโจทย์ข้อใหม่
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-800 text-slate-400 py-6 text-center text-sm border-t border-slate-700 mt-auto">
+        <p>&copy; 2026 Interactive Web Quiz | คณิตศาสตร์เพิ่มเติม ตรรกศาสตร์</p>
+        <p class="text-xs mt-1">พัฒนาสำหรับการเรียนการสอนโดย ครูนางกรุณา สมบูรณ์</p>
+    </footer>
+
+    <!-- JavaScript Data and Logic -->
+    <script>
+        // -------------------------
+        // 1. Data Structure
+        // -------------------------
+        const exampleData = [
+            {
+                title: "1. การหาจำนวนกรณีของตารางค่าความจริง",
+                question: "รูปแบบของประพจน์ \\((p \\rightarrow q) \\leftrightarrow (r \\lor \\sim s)\\) มีประพจน์ย่อยทั้งหมดกี่ตัว และจะมีกรณีในตารางค่าความจริงทั้งหมดกี่กรณี?",
+                answer: "มีประพจน์ย่อย 4 ตัว คือ \\(p, q, r, s\\) <br> สูตรจำนวนกรณีคือ \\(2^n\\) <br> ดังนั้นจะมีกรณีทั้งหมด \\(2^4 = 16\\) กรณี"
+            },
+            {
+                title: "2. การประเมินค่าความจริง",
+                question: "กำหนดให้ \\(p\\) เป็น <b>จริง (T)</b> และ \\(q\\) เป็น <b>เท็จ (F)</b> จงหาค่าความจริงของรูปแบบประพจน์ \\(p \\rightarrow (p \\lor q)\\)",
+                answer: "แทนค่าความจริงลงในประพจน์: <br> \\(T \\rightarrow (T \\lor F)\\) <br> พิจารณาในวงเล็บ \\(T \\lor F\\) ได้ \\(T\\) (การเชื่อมด้วย 'หรือ' มี T ตัวเดียวก็เป็นจริง) <br> จะได้ \\(T \\rightarrow T\\) ซึ่งมีค่าความจริงเป็น <b>จริง (T)</b>"
+            },
+            {
+                title: "3. กรณีที่เป็นเท็จของการเชื่อมด้วย 'ถ้า...แล้ว'",
+                question: "ประพจน์ \\((p \\land q) \\rightarrow r\\) จะมีค่าความจริงเป็นเท็จได้ทั้งหมดกี่กรณี?",
+                answer: "การเชื่อมด้วย 'ถ้า...แล้ว' (\\(\\rightarrow\\)) จะเป็นเท็จได้กรณีเดียวคือ <b>หน้าจริง หลังเท็จ</b> (\\(T \\rightarrow F\\)) <br> นั่นคือ \\(p \\land q\\) ต้องเป็นจริง (ซึ่งเกิดได้ 1 กรณี คือ p=T, q=T) <br> และ \\(r\\) ต้องเป็นเท็จ (เกิดได้ 1 กรณี คือ r=F) <br> ดังนั้น จะเกิดขึ้นได้เพียง \\(1 \\times 1 = 1\\) กรณีเท่านั้น"
+            },
+            {
+                title: "4. การหาจำนวนสมาชิกที่ทำให้ประโยคเปิดเป็นจริง",
+                question: "กำหนดเอกภพสัมพัทธ์ \\(\\mathcal{U} = \\{-3, -2, -1, 0, 1, 2, 3\\}\\) มีสมาชิกกี่ตัวที่ทำให้ \\(x^2 > 0\\) เป็นจริง?",
+                answer: "\\(x^2 > 0\\) หมายความว่าค่ากำลังสองต้องมากกว่าศูนย์ ซึ่งจำนวนจริงใดๆ ยกกำลังสองจะมากกว่าหรือเท่ากับศูนย์เสมอ <br> ดังนั้นประโยคนี้จะเป็นจริงเมื่อ \\(x \\neq 0\\) <br> สมาชิกใน \\(\\mathcal{U}\\) ที่ไม่ใช่ศูนย์ มี 6 ตัว ได้แก่ \\(\\{-3, -2, -1, 1, 2, 3\\}\\)"
+            },
+            {
+                title: "5. จำนวนวิธีในการตอบคำถามตรรกศาสตร์",
+                question: "ข้อสอบวิชาตรรกศาสตร์มี 5 ข้อ เป็นแบบให้เลือกตอบ 'ถูก' หรือ 'ผิด' นักเรียนคนหนึ่งจะมีรูปแบบการตอบข้อสอบที่เป็นไปได้ทั้งหมดกี่รูปแบบ?",
+                answer: "แต่ละข้อสามารถเลือกตอบได้ 2 วิธี (T หรือ F) <br> เนื่องจากมีทั้งหมด 5 ข้อ <br> รูปแบบที่เป็นไปได้ทั้งหมด = \\(2 \\times 2 \\times 2 \\times 2 \\times 2 = 2^5 = 32\\) รูปแบบ"
+            }
+        ];
+
+        // [N] จะถูกแทนที่ด้วยตัวเลขสุ่ม
+        const scenariosBase = [
+            {
+                title: "ตารางค่าความจริงสุดหฤโหด",
+                text: "ครูกรุณาสั่งการบ้านให้สร้างตารางค่าความจริงของรูปแบบประพจน์ที่มีประพจน์ย่อยทั้งหมด [N] ประพจน์ นักเรียนจะต้องเขียนตารางนี้ทั้งหมดกี่บรรทัด (กรณี)?",
+                randomRange: [3, 10],
+                solve: (n) => Math.pow(2, n),
+                ansUnit: "กรณี (บรรทัด)",
+                formula: "$$\\text{จำนวนกรณี} = 2^n$$ \n$$\\text{แทนค่า } n = [N]$$ \n$$\\text{คำตอบ} = 2^{[N]} = {ANS}$$"
+            },
+            {
+                title: "ตามหาค่าความจริงที่เป็นเท็จของ 'และ'",
+                text: "พิจารณารูปแบบของประพจน์ \\(p_1 \\land p_2 \\land \\dots \\land p_{[N]}\\) ซึ่งเชื่อมด้วยตัวเชื่อม 'และ' ทั้งหมด จะมีกรณีที่รูปแบบประพจน์นี้มีค่าความจริงเป็น <b>เท็จ</b> ทั้งหมดกี่กรณี?",
+                randomRange: [3, 9],
+                solve: (n) => Math.pow(2, n) - 1,
+                ansUnit: "กรณี",
+                formula: "$$\\text{จำนวนกรณีทั้งหมด} = 2^{[N]}$$ \n$$\\text{กรณีที่เป็นจริงมีเพียง 1 กรณี (คือ T ทั้งหมด)}$$ \n$$\\text{ดังนั้น กรณีที่เป็นเท็จ} = 2^{[N]} - 1 = {ANS}$$"
+            },
+            {
+                title: "ตามหาค่าความจริงที่เป็นจริงของ 'ถ้า...แล้ว'",
+                text: "พิจารณารูปแบบประพจน์ \\(p_1 \\rightarrow (p_2 \\rightarrow \\dots \\rightarrow p_{[N]})\\) จะมีกรณีที่รูปแบบประพจน์นี้มีค่าความจริงเป็น <b>เท็จ</b> เพียง 1 กรณีเท่านั้น ถามว่าจะมีกรณีที่รูปแบบประพจน์นี้เป็น <b>จริง</b> ทั้งหมดกี่กรณี?",
+                randomRange: [4, 8],
+                solve: (n) => Math.pow(2, n) - 1,
+                ansUnit: "กรณี",
+                formula: "$$\\text{จำนวนกรณีทั้งหมด} = 2^{[N]}$$ \n$$\\text{โจทย์กำหนดว่า กรณีที่เป็นเท็จมี 1 กรณี}$$ \n$$\\text{ดังนั้น กรณีที่เป็นจริง} = 2^{[N]} - 1 = {ANS}$$"
+            },
+            {
+                title: "จำนวนคำตอบของประโยคเปิด",
+                text: "กำหนดเอกภพสัมพัทธ์ \\(\\mathcal{U} = \\{1, 2, 3, \\dots, [N]\\}\\) จงหาว่ามีสมาชิกใน \\(\\mathcal{U}\\) กี่ตัวที่ทำให้ประโยคเปิด \\(P(x) : x > 6\\) มีค่าความจริงเป็น <b>จริง</b>",
+                randomRange: [15, 30],
+                solve: (n) => n - 6,
+                ansUnit: "ตัว",
+                formula: "$$\\mathcal{U} = \\{1, 2, 3, \\dots, [N]\\}$$ \n$$x > 6 \\text{ หมายถึงค่าตั้งแต่ } 7, 8, \\dots, [N]$$ \n$$\\text{จำนวนสมาชิก} = [N] - 6 = {ANS}$$"
+            },
+            {
+                title: "นิเสธของวลีบ่งปริมาณ",
+                text: "กำหนดเอกภพสัมพัทธ์ \\(\\mathcal{U} = \\{-[N], \\dots, -1, 0, 1, \\dots, [N]\\}\\) นิเสธของประพจน์ \\(\\forall x [x > 0]\\) คือ \\(\\exists x [x \\le 0]\\) จงหาว่ามีสมาชิกใน \\(\\mathcal{U}\\) กี่ตัวที่ทำให้ \\(x \\le 0\\) เป็นจริง",
+                randomRange: [5, 20],
+                solve: (n) => n + 1,
+                ansUnit: "ตัว",
+                formula: "$$\\mathcal{U} \\text{ มีสมาชิกตั้งแต่ } -[N] \\text{ จนถึง } [N]$$ \n$$x \\le 0 \\text{ ได้แก่ } -[N], -([N]-1), \\dots, -1, 0$$ \n$$\\text{นับรวมตั้งแต่จำนวนลบ } [N] \\text{ ตัว รวมกับเลขศูนย์อีก 1 ตัว}$$ \n$$\\text{รวมจำนวนตัว} = [N] + 1 = {ANS}$$"
+            },
+            {
+                title: "รูปแบบการตอบข้อสอบ",
+                text: "ในการสอบเก็บคะแนนเรื่องตรรกศาสตร์ ครูกรุณาออกข้อสอบแบบปรนัย (ให้เลือกว่า 'ถูก' หรือ 'ผิด') จำนวน [N] ข้อ ถ้านักเรียนคนหนึ่งเลือกตอบทุกข้อโดยการเดา จะมีรูปแบบการตอบข้อสอบที่เป็นไปได้ทั้งหมดกี่รูปแบบ?",
+                randomRange: [5, 12],
+                solve: (n) => Math.pow(2, n),
+                ansUnit: "รูปแบบ",
+                formula: "$$\\text{แต่ละข้อตอบได้ 2 วิธี (T หรือ F)}$$ \n$$\\text{จำนวนรูปแบบทั้งหมด} = 2 \\times 2 \\dots \\times 2 \\text{ (จำนวน [N] ครั้ง)}$$ \n$$\\text{รวม} = 2^{[N]} = {ANS}$$"
+            }
+        ];
+
+        // -------------------------
+        // 2. Global Variables & Initialization
+        // -------------------------
+        let currentScenario = null;
+        let randomN = 0;
+        let score = 0;
+        let streak = 0;
+
+        function initApp() {
+            renderExamples();
+            generateScenario();
+            // Optional: Request MathJax typeset on first load just in case
+            if (window.MathJax) {
+                typesetMath();
+            }
+        }
+
+        // -------------------------
+        // 3. UI Management
+        // -------------------------
+        function switchTab(tabId) {
+            // Hide all contents
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.add('hidden');
+            });
+            
+            // Reset all tab buttons visually
+            document.querySelectorAll('.tab-btn').forEach(el => {
+                el.classList.remove('bg-white', 'text-indigo-600', 'shadow-sm');
+                el.classList.add('bg-white/20', 'text-white', 'hover:bg-white/30');
+            });
+
+            // Show selected content
+            document.getElementById(`section-${tabId}`).classList.remove('hidden');
+            
+            // Highlight selected tab button
+            const activeTabBtn = document.getElementById(`tab-${tabId}`);
+            activeTabBtn.classList.remove('bg-white/20', 'text-white', 'hover:bg-white/30');
+            activeTabBtn.classList.add('bg-white', 'text-indigo-600', 'shadow-sm');
+
+            // Tell MathJax to re-render in case new content became visible
+            typesetMath();
+        }
+
+        function renderExamples() {
+            const container = document.getElementById('examples-container');
+            let html = '';
+            
+            exampleData.forEach((ex, index) => {
+                html += `
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm card-hover transition-all">
+                        <h4 class="text-lg font-bold text-indigo-600 mb-3">${ex.title}</h4>
+                        <div class="mb-4 text-slate-700 bg-slate-50 p-4 rounded-lg border border-slate-100">
+                            <b>โจทย์:</b> ${ex.question}
+                        </div>
+                        <div class="bg-indigo-50/50 p-4 rounded-lg border border-indigo-100">
+                            <b>วิธีคิดและคำตอบ:</b>
+                            <p class="text-slate-600 mt-2">${ex.answer}</p>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        // -------------------------
+        // 4. Quiz Logic
+        // -------------------------
+        function generateScenario() {
+            // Pick a random scenario template
+            const randomIndex = Math.floor(Math.random() * scenariosBase.length);
+            currentScenario = scenariosBase[randomIndex];
+
+            // Generate random N within the specified range
+            const min = currentScenario.randomRange[0];
+            const max = currentScenario.randomRange[1];
+            randomN = Math.floor(Math.random() * (max - min + 1)) + min;
+
+            // Replace [N] in text
+            const processedText = currentScenario.text.replace(/\[N\]/g, `<span class="text-indigo-600 font-bold px-1 text-xl">${randomN}</span>`);
+
+            // Update UI
+            document.getElementById('scenario-title').innerText = currentScenario.title;
+            document.getElementById('scenario-text').innerHTML = processedText;
+            document.getElementById('unit-display').innerText = currentScenario.ansUnit;
+            
+            // Reset inputs and alerts
+            document.getElementById('user-answer').value = '';
+            document.getElementById('result-alert').classList.add('hidden');
+            document.getElementById('submit-btn').disabled = false;
+            document.getElementById('submit-btn').classList.remove('opacity-50', 'cursor-not-allowed');
+
+            typesetMath();
+        }
+
+        function checkAnswer() {
+            const inputVal = document.getElementById('user-answer').value;
+            if (inputVal === '') {
+                showModalMessage('กรุณาใส่คำตอบ', 'โปรดพิมพ์ตัวเลขคำตอบของคุณก่อนกดตรวจคำตอบค่ะ', 'warning');
+                return;
+            }
+
+            const userAns = parseFloat(inputVal);
+            const correctAns = currentScenario.solve(randomN);
+            
+            // Allow small float tolerance, though our logic answers are integers here
+            const isCorrect = Math.abs(userAns - correctAns) < 0.05;
+
+            // Display Result
+            showResult(isCorrect, currentScenario, correctAns);
+
+            // Disable submit button temporarily
+            document.getElementById('submit-btn').disabled = true;
+            document.getElementById('submit-btn').classList.add('opacity-50', 'cursor-not-allowed');
+
+            if (isCorrect) {
+                score += 10;
+                streak += 1;
+                // Add bonus points for streaks
+                if(streak >= 3) score += 5; 
+            } else {
+                streak = 0;
+            }
+            updateStats();
+        }
+
+        function showResult(isCorrect, scenario, correctAns) {
+            const resultDiv = document.getElementById('result-alert');
+            const iconDiv = document.getElementById('result-icon');
+            const contentDiv = document.getElementById('result-content');
+
+            // Format correct answer display to remove decimals if integer
+            const displayAns = correctAns % 1 === 0 ? correctAns : correctAns.toFixed(2);
+
+            // Replace [N] and {ANS} in formula
+            const processedFormula = scenario.formula
+                .replace(/\[N\]/g, randomN)
+                .replace('{ANS}', displayAns);
+
+            if (isCorrect) {
+                resultDiv.className = 'rounded-xl p-5 mb-6 border-2 border-green-200 bg-green-50 animate-fade-in transition-all block';
+                iconDiv.innerHTML = '<i class="fa-solid fa-circle-check text-green-500"></i>';
+                
+                let bonusMsg = streak >= 3 ? `<span class="ml-2 text-xs bg-orange-100 text-orange-600 px-2 py-1 rounded-full"><i class="fa-solid fa-fire"></i> Streak Bonus +5!</span>` : '';
+
+                let html = `
+                    <h4 class="text-green-800 font-bold text-lg mb-1">ยอดเยี่ยม! คำตอบถูกต้อง ${bonusMsg}</h4>
+                    <p class="text-green-700 text-sm mb-3">คุณเข้าใจหลักการตรรกศาสตร์ได้ดีมาก มาดูวิธีคิดเต็มๆ กันเลย</p>
+                `;
+                html += generateSolutionBox(processedFormula, displayAns, scenario.ansUnit);
+                contentDiv.innerHTML = html;
+            } else {
+                resultDiv.className = 'rounded-xl p-5 mb-6 border-2 border-red-200 bg-red-50 animate-fade-in transition-all block';
+                iconDiv.innerHTML = '<i class="fa-solid fa-circle-xmark text-red-500"></i>';
+                
+                let html = `
+                    <h4 class="text-red-800 font-bold text-lg mb-1">เกือบไปแล้ว! คำตอบยังไม่ถูกต้อง</h4>
+                    <p class="text-red-700 text-sm mb-3">ไม่เป็นไรนะ ลองศึกษาจากวิธีทำด้านล่างนี้ดู</p>
+                `;
+                html += generateSolutionBox(processedFormula, displayAns, scenario.ansUnit);
+                contentDiv.innerHTML = html;
+            }
+
+            // Scroll to show result
+            setTimeout(() => {
+                resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 100);
+
+            typesetMath();
+        }
+
+        function generateSolutionBox(formulaText, ansVal, unitStr) {
+            return `
+                <div class="bg-white/60 p-4 rounded-lg border border-slate-200 mt-2">
+                    <b class="text-slate-700 text-sm mb-2 block"><i class="fa-solid fa-lightbulb text-yellow-500 mr-1"></i> วิธีคิดและเฉลย:</b>
+                    <div class="text-slate-800 bg-white p-3 rounded-lg border-2 border-slate-200 text-center text-sm sm:text-base md:text-lg my-3 overflow-x-auto mathjax-loading">
+                        ${formulaText}
+                    </div>
+                    <p class="text-slate-600 text-center text-xs sm:text-sm mt-2">คำตอบคือ <strong class="text-indigo-600 text-base">${ansVal}</strong> ${unitStr}</p>
+                </div>
+            `;
+        }
+
+        function updateStats() {
+            document.getElementById('score-display').innerText = score;
+            document.getElementById('streak-display').innerHTML = `${streak} <i class="fa-solid fa-fire text-sm ${streak >= 3 ? 'text-orange-500' : 'text-slate-300'}"></i>`;
+        }
+
+        // -------------------------
+        // 5. Utility & Helpers
+        // -------------------------
+        function typesetMath() {
+            if (window.MathJax) {
+                // Find all areas that might need typesetting
+                MathJax.typesetPromise().catch((err) => console.log('MathJax Error: ', err.message));
+            }
+        }
+
+        function showModalMessage(title, message, type = 'info') {
+            // A simple JS alert replacement for non-blocking UI if needed
+            // The prompt requests no standard `alert()` if possible, but standard alert is fine if not explicitly banned.
+            // "Never use alert()" is a common rule in iframes, so we create a custom overlay.
+            
+            // Check if modal exists
+            let modal = document.getElementById('custom-modal');
+            if (!modal) {
+                modal = document.createElement('div');
+                modal.id = 'custom-modal';
+                modal.className = 'fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center z-[100] opacity-0 pointer-events-none transition-opacity duration-300';
+                modal.innerHTML = `
+                    <div class="bg-white rounded-2xl p-6 max-w-sm w-[90%] shadow-2xl transform scale-95 transition-transform duration-300" id="modal-content-box">
+                        <div class="text-center">
+                            <div class="w-16 h-16 rounded-full bg-slate-100 flex items-center justify-center mx-auto mb-4 text-2xl" id="modal-icon">
+                                ℹ️
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-800 mb-2" id="modal-title">Title</h3>
+                            <p class="text-slate-600 text-sm mb-6" id="modal-msg">Message</p>
+                            <button onclick="closeModal()" class="w-full py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700 transition-colors">เข้าใจแล้ว</button>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(modal);
+            }
+
+            // Setup content
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-msg').innerText = message;
+            
+            const iconDiv = document.getElementById('modal-icon');
+            if(type === 'warning') {
+                iconDiv.className = 'w-16 h-16 rounded-full bg-yellow-100 text-yellow-500 flex items-center justify-center mx-auto mb-4 text-2xl';
+                iconDiv.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
+            } else {
+                iconDiv.className = 'w-16 h-16 rounded-full bg-blue-100 text-blue-500 flex items-center justify-center mx-auto mb-4 text-2xl';
+                iconDiv.innerHTML = '<i class="fa-solid fa-circle-info"></i>';
+            }
+
+            // Show modal
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            document.getElementById('modal-content-box').classList.remove('scale-95');
+            document.getElementById('modal-content-box').classList.add('scale-100');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('custom-modal');
+            if (modal) {
+                modal.classList.add('opacity-0', 'pointer-events-none');
+                document.getElementById('modal-content-box').classList.add('scale-95');
+                document.getElementById('modal-content-box').classList.remove('scale-100');
+            }
+        }
+
+        // Listen for Enter key on input
+        document.getElementById('user-answer').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                if(!document.getElementById('submit-btn').disabled) {
+                    checkAnswer();
+                }
+            }
+        });
+
+        // Config MathJax
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.MathJax) {
+                MathJax.config = {
+                    ...MathJax.config,
+                    tex: {
+                        inlineMath: [['$', '$'], ['\\(', '\\)']],
+                        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+                    },
+                    'HTML-CSS': {
+                        linebreaks: { automatic: true, width: 'container' }
+                    },
+                    'SVG': {
+                        linebreaks: { automatic: true, width: 'container' }
+                    }
+                };
+            }
+            initApp();
+        });
+
+    </script>
+</body>
+
+</html>
